@@ -1,0 +1,43 @@
+import React from 'react'
+import { assets } from '../../assets/admin_assets/assets'
+import  './Navbar.css'
+import { useState } from 'react'
+import searchicons from '../../assets/frontend_assets/search_icon.png'
+import basketicons from '../../assets/frontend_assets/basket_icon.png'
+
+const Navbar = () => {
+
+    const[menu , setMenu]= useState("home");
+
+
+
+
+
+  return (
+    <div className='navbar'>
+        <img src={assets.logo} alt="" className="logo" />
+        <ul className="navbar-menu">
+            <li onClick={()=>setMenu("home")} className={menu==='home'?"active":""}>home</li>
+            <li onClick={()=>setMenu("menu")} className={menu==='menu'?"active":""}>menu</li>
+            <li onClick={()=>setMenu("mobile-app")} className={menu==='mobile-app'?"active":""}>mobile-app</li>
+            <li onClick={()=>setMenu("contact-us")} className={menu==='contact-us'?"active":""}>contact us</li>
+        </ul>
+   
+     <div className='navbar-right'>
+         <img src={searchicons} alt="" />
+         <div className="navbar-search-icon">
+             <img src={basketicons} alt="" />
+             <div className='dot'></div>
+
+         </div>
+         <button>sign in</button>
+
+     </div>
+
+   
+   
+    </div>
+  )
+}
+
+export default Navbar
